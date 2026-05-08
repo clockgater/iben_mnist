@@ -1,0 +1,15 @@
+1)There is a ready made .elf file to run, you dont necessarily need to recompile
+2)Before running following commands ensure ibex GCC compiler is in the PATH
+2)Update all ibex/.. paths to point to your ibex workspace root
+
+riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -static -mcmodel=medany -Wall -g -Os -fvisibility=hidden -nostartfiles -ffreestanding  -MMD -c -Iibex/examples/sw/simple_system/common -I./include -o main.o main.c
+
+riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -static -mcmodel=medany -Wall -g -Os -fvisibility=hidden -nostartfiles -ffreestanding  -MMD -c -Iibex/examples/sw/simple_system/common -I./include -o tm_layers.o tm_layers.c
+
+riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -static -mcmodel=medany -Wall -g -Os -fvisibility=hidden -nostartfiles -ffreestanding  -MMD -c -Iibex/examples/sw/simple_system/common -I./include -o tm_layers_O1.o tm_layers_O1.c
+
+riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -static -mcmodel=medany -Wall -g -Os -fvisibility=hidden -nostartfiles -ffreestanding  -MMD -c -Iibex/examples/sw/simple_system/common -I./include -o tm_model.o tm_model.c
+
+riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -static -mcmodel=medany -Wall -g -Os -fvisibility=hidden -nostartfiles -ffreestanding  -MMD -c -Iibex/examples/sw/simple_system/common -I./include -o syscalls.o ./syscalls.c
+
+riscv32-unknown-elf-gcc -march=rv32imc -mabi=ilp32 -static -mcmodel=medany -Wall -g -Os -fvisibility=hidden -nostartfiles -ffreestanding  -T ibex/examples/sw/simple_system/common/link.ld ibex/examples/sw/simple_system/common/simple_system_common.o syscalls.o tm_model.o tm_layers.o tm_layers_O1.o main.o -lm --specs=nosys.specs ibex/examples/sw/simple_system/common/crt0.o -o mnist.elf
